@@ -122,8 +122,10 @@ public class AutopilotController {
         // --- skręt proporcjonalny (na lodzie puszczamy klawisz przy małym błędzie) ---
         boolean left = false, right = false;
         double threshold = 1.8 + Math.min(4.0, speed * 0.06);
-        if (diff > threshold) right = true;       // dodatni diff = skręć w prawo*
-        else if (diff < -threshold) left = true;
+    double predicted = diff - MathHelper.wrapDegrees(boat.getYaw() - boat.prevYaw) * 7;
+if (predicted > threshold) right = true;
+else if (predicted < -threshold) left = true;
+    // dodatni diff = skręć w prawo*
         // *zobacz sprawdzoną konwencję: w MC yaw rośnie w lewo, więc
         // diff>0 wymaga klawisza skrętu w lewo — poprawka poniżej:
       
@@ -172,7 +174,7 @@ public class AutopilotController {
         double bestScore = -1e18;
         double boatYawRad = Math.toRadians(boat.getYaw());
 
-        for (double relDeg = -150; relDeg <= 150; relDeg += 6) {
+        for (double relDeg = -96; relDeg <= 96; relDeg += 6) {
             for (boolean iceOnly : new boolean[]{true, false}) {
                 double yawRad = boatYawRad + Math.toRadians(relDeg);
                 // kierunek z yaw: x = -sin(yaw), z = cos(yaw)
@@ -188,6 +190,9 @@ public class AutopilotController {
                     last = p;
                     if (!passable(client, p, iceOnly)) break;
                     length = d;
+                    double px = boat.getPos().x + dx * d, pz = boat.getPos().z + dz * d, py = boat.getPos().y - 0.5;
+if (!passable(client, BlockPos.ofFloored(px + dz * 0.7, py, pz - dx * 0.7), false)) break;
+if (!passable(client, BlockPos.ofFloored(px - dz * 0.7, py, pz + dx * 0.7), false)) break;
                 }
                 if (length < 3) {
                     if (!iceOnly) continue;
