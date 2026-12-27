@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "iceboat_autopilot",
+  "version": "${version}",
+  "name": "Ice Boat Autopilot",
+  "description": "Autopilot na lodowke do Minecraft 1.21.4 - sam skręca i jedzie po lodzie",
+  "authors": ["Freecode"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "pl.freecode.iceboat.IceBoatAutopilotClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
