@@ -1,0 +1,6 @@
+{
+  "key.iceboat_autopilot.toggle": "Autopilot łódki: włącz/wyłącz",
+  "key.iceboat_autopilot.speed_up": "Autopilot: prędzej",
+  "key.iceboat_autopilot.speed_down": "Autopilot: wolniej",
+  "category.iceboat_autopilot": "IceBoat Autopilot"
+}
